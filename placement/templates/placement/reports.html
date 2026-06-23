@@ -1,0 +1,15 @@
+{% extends 'placement/base.html' %}
+{% block content %}
+<h1>Application Report</h1>
+<p class="muted">This report uses SQL JOIN + GROUP BY + COUNT.</p>
+<h3>SQL used</h3>
+<div class="sql-box">{{ sql }}</div>
+<table>
+    <tr><th>Company</th><th>Role</th><th>Total Applications</th></tr>
+    {% for row in report_rows %}
+    <tr><td>{{ row.company_name }}</td><td>{{ row.role }}</td><td>{{ row.total_applications }}</td></tr>
+    {% empty %}
+    <tr><td colspan="3">No report data.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

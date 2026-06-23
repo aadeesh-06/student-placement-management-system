@@ -1,0 +1,16 @@
+{% extends 'placement/base.html' %}
+{% block content %}
+<h1>Eligible Students</h1>
+<p><strong>Company:</strong> {{ company.company_name }} | <strong>Role:</strong> {{ company.role }}</p>
+<p class="muted">Eligibility: CGPA >= {{ company.min_cgpa }} and Arrears <= {{ company.max_arrears_allowed }}</p>
+<h3>SQL used</h3>
+<div class="sql-box">{{ sql }}</div>
+<table>
+    <tr><th>Name</th><th>Email</th><th>Department</th><th>CGPA</th><th>Arrears</th><th>Skills</th></tr>
+    {% for s in students %}
+    <tr><td>{{ s.name }}</td><td>{{ s.email }}</td><td>{{ s.department }}</td><td>{{ s.cgpa }}</td><td>{{ s.arrears }}</td><td>{{ s.skills }}</td></tr>
+    {% empty %}
+    <tr><td colspan="6">No eligible students.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

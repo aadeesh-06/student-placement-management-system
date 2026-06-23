@@ -1,0 +1,20 @@
+{% extends 'placement/base.html' %}
+{% block content %}
+<h1>Companies</h1>
+<a class="btn" href="{% url 'company_create' %}">Add Company</a>
+<table>
+    <tr><th>Company</th><th>Role</th><th>Min CGPA</th><th>Max Arrears</th><th>Skills</th><th>Package</th><th>Actions</th></tr>
+    {% for c in companies %}
+    <tr>
+        <td>{{ c.company_name }}</td><td>{{ c.role }}</td><td>{{ c.min_cgpa }}</td><td>{{ c.max_arrears_allowed }}</td><td>{{ c.required_skills }}</td><td>{{ c.package_lpa }} LPA</td>
+        <td>
+            <a class="btn btn-success" href="{% url 'eligible_students' c.id %}">Eligible</a>
+            <a class="btn" href="{% url 'company_update' c.id %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'company_delete' c.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No companies found.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

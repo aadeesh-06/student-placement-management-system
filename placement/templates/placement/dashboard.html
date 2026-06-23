@@ -1,0 +1,11 @@
+{% extends 'placement/base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">Simple admin dashboard for placement data.</p>
+<div class="cards">
+    <div class="card"><h2>{{ student_count }}</h2><p>Total Students</p></div>
+    <div class="card"><h2>{{ company_count }}</h2><p>Total Companies</p></div>
+    <div class="card"><h2>{{ application_count }}</h2><p>Total Applications</p></div>
+    <div class="card"><h2>{{ selected_count }}</h2><p>Selected Students</p></div>
+</div>
+{% endblock %}
